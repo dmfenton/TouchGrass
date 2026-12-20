@@ -18,6 +18,8 @@ Preserve unrelated changes. Check branch, HEAD, and worktree status before editi
 - `FentonDesignSystem` comes from a Platform release tag (`from:` in `ios/project.yml`; dmfenton/platform
   `docs/consuming-platform.md`); `Package.resolved` records the exact commit. To move to a new
   release, change the tag, resolve packages, and open one PR. Reuse its components, tokens, and semantic theme.
+  CI reads Platform keylessly (`scripts/ci/platform-git-access.sh`: OIDC -> one-hour App token, jobs on
+  `main` or a pull request only); no deploy key is stored here.
 - Do not add a backend, agent, identity, or Platform process without a concrete remote requirement.
 - Keep calendar and progress data on-device. Never log private events or commit signing material.
 - Test clock boundaries, calendar conflicts, denied permissions, persistence, and foreground refresh.
